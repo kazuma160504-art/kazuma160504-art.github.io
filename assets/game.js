@@ -86,6 +86,7 @@
   var TOTAL = 0;
   STAGES.forEach(function (s) { TOTAL += s.items.length; });
   window.MORIZO_STAGES = STAGES;
+  window.MORIZO_GOAL = GOAL;
 
   var cv = root.querySelector('canvas'), ctx = cv.getContext('2d');
   function $(id) { return document.getElementById(id); }

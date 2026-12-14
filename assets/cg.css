@@ -192,3 +192,6 @@
 .cg .mode-tabs button{background:var(--glass);border-color:var(--line);color:var(--text);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .cg .mode-tabs button:hover{border-color:rgba(76,240,168,.5);box-shadow:0 0 18px -6px rgba(76,240,168,.6)}
 .cg .mode-tabs button.on{background:linear-gradient(135deg,#4cf0a8,#5ad1ff);border-color:transparent;color:#03140c;box-shadow:0 0 22px -4px rgba(76,240,168,.7)}
+.cg .gm-ver button{background:var(--glass);border-color:var(--line);color:var(--text);backdrop-filter:blur(10px)}
+.cg .gm-ver button:hover{border-color:rgba(76,240,168,.6)}
+.cg .gm-ver button.on{background:linear-gradient(135deg,#4cf0a8,#5ad1ff);border-color:transparent;color:#03140c;box-shadow:0 0 22px -4px rgba(76,240,168,.7)}

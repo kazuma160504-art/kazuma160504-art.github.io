@@ -1418,7 +1418,7 @@ index += FOOT
 write('index.html', inline_icons(index))
 
 # ---------------------------------------------------------------- ゲーム(もりぞうクエスト)
-game_desc = 'ゲームで振り返る 森一真のあゆみ。思い出を集めて走るラン、全10問のクイズ、思い出カード(神経衰弱)の3つのあそび。'
+game_desc = 'ゲームで振り返る 森一真のあゆみ。思い出を集めて走るラン(2D・3D・CGハイグラフィックから選べる)、全10問のクイズ、思い出カード(神経衰弱)の3つのあそび。'
 game = head('もりぞうクエスト | 森 一真', game_desc, 'game.html', 'game', '<link rel="stylesheet" href="assets/game.css">\n')
 game += '''<section class="page-hero">
   <img class="nature tr" src="assets/nature/leaves-hanging.webp" alt="">
@@ -1438,11 +1438,17 @@ game += '''<section class="page-hero">
     <button type="button" role="tab" aria-selected="false" data-mode="memory">🃏<span>思い出カード</span></button>
   </div>
   <div id="mode-run">
+  <div class="gm-ver" role="group" aria-label="ランの見た目を選ぶ" hidden>
+    <button type="button" class="on" aria-pressed="true" data-ver="2d"><b>2D</b><small>いつもの横スクロール</small></button>
+    <button type="button" aria-pressed="false" data-ver="3d"><b>3D</b><small>奥へ走る3Dラン</small></button>
+    <button type="button" aria-pressed="false" data-ver="cg"><b>CG</b><small>ハイグラフィック</small></button>
+  </div>
   <div class="game" id="game">
     <canvas role="img" aria-label="もりぞうクエストのゲーム画面"></canvas>
     <div class="gm-hud"><span class="pill" id="gm-hearts"></span><span class="pill stage" id="gm-stage"></span><span class="pill" id="gm-score"></span><span class="pill" id="gm-count"></span><button class="gm-pause" id="gm-sound" type="button" aria-label="効果音">🔊</button><button class="gm-pause" id="gm-pause" type="button" aria-label="一時停止">⏸</button></div>
     <div class="gm-start" id="gm-start"></div>
   </div>
+  <div class="game g3" id="game3d" hidden></div>
   <div class="gm-toast" id="gm-toast" role="status" aria-live="polite"></div>
   </div>
   <div id="mode-quiz" class="mg-panel" hidden><div class="mg-box" id="quiz-box"></div></div>
@@ -1450,13 +1456,14 @@ game += '''<section class="page-hero">
   <ul class="gm-help">
     <li><b>3つのあそび</b>🏃 ラン(思い出を集めて走る)・❓ クイズ(全10問)・🃏 思い出カード(神経衰弱)。どれでも森一真のあゆみを振り返れます。</li>
     <li><b>ランのあそびかた</b>画面をタップ(パソコンはスペースキー)でジャンプ。空中でもう1回ジャンプでき、浮かぶ足場にも乗れます。コースは遊ぶたびに変わります。</li>
+    <li><b>2D・3D・CGを選べる</b>ランは見た目を3種類から選べます。3Dは奥へ走るラン(左右スワイプ / ← → でレーン移動)、CGは光と影のきれいなハイグラフィック版。ルールと思い出は同じです。</li>
     <li><b>思い出アイテム</b>浮かんでいる丸いアイテムが、森一真の実際のできごと。集めると年ごとに振り返れます。</li>
     <li><b>✨とコンボ</b>✨を続けて取るとコンボがつながり、点数が最大5倍に。⭐を取ると「活発性ダッシュ」で無敵になり、障害物をなぎ倒せます。</li>
     <li><b>障害物とハート</b>締切や教科書、空飛ぶ🐝にぶつかるとハートが減ります。💖でハート回復。ゴールは2026年10月の学会発表!</li>
   </ul>
 </section>
 <div class="gm-modal" id="gm-modal" hidden><div class="gm-card" id="gm-card" role="dialog" aria-modal="true" aria-label="ふりかえり"></div></div>
-''' + FOOT.replace('<script src="assets/site.js"></script>', '<script src="assets/site.js"></script>\n<script src="assets/game.js"></script>\n<script src="assets/minigames.js"></script>')
+''' + FOOT.replace('<script src="assets/site.js"></script>', '<script src="assets/site.js"></script>\n<script src="assets/game.js"></script>\n<script src="assets/minigames.js"></script>\n<script type="module" src="assets/game-switch.js"></script>')
 write('game.html', inline_icons(game))
 
 # 検索エンジン向け: サイトマップと robots.txt
