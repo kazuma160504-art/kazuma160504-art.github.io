@@ -105,6 +105,10 @@ document.querySelectorAll('.spots').forEach(function(g){
   function save(){ try { localStorage.setItem('morizo-found', JSON.stringify(found)); } catch (e) {} }
   function count(){ return KEYS.filter(function(k){ return found[k]; }).length; }
   var SVG = '<svg viewBox="0 0 48 60" aria-hidden="true"><path d="M13 37 L8 47" stroke="#b0bec5" stroke-width="6" stroke-linecap="round"/><path d="M13 37 L8 47" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="7.6" cy="48" r="2.6" fill="#f6d2b0"/><path d="M35 36 L42 25" stroke="#b0bec5" stroke-width="6" stroke-linecap="round"/><path d="M35 36 L42 25" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="42.6" cy="23.6" r="2.8" fill="#f6d2b0"/><path d="M19 52 L18 58 M29 52 L30 58" stroke="#33415c" stroke-width="5" stroke-linecap="round"/><rect x="12" y="31" width="24" height="23" rx="7" fill="#fff" stroke="#b0bec5" stroke-width="1.5"/><path d="M20 31 L28 31 L24 39 Z" fill="#3c9a3f"/><path d="M19 37 a5 5 0 0 0 10 0" fill="none" stroke="#2f7fc1" stroke-width="1.6"/><circle cx="24" cy="43" r="1.7" fill="#2f7fc1"/><circle cx="24" cy="18" r="12.5" fill="#f6d2b0"/><path d="M11.5 18 C11 8 18 4.5 25 5 C32 5.5 37 10 36.5 17 C33 12.5 27 11 21 13 C17 14 14 16 11.5 18 Z" fill="#2b2b2b"/><circle cx="19.5" cy="19.5" r="1.7" fill="#2b2b2b"/><circle cx="28.5" cy="19.5" r="1.7" fill="#2b2b2b"/><path d="M20.5 24 Q24 27.5 27.5 24" stroke="#b5543c" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="16.5" cy="23.5" r="2" fill="#f08080" fill-opacity=".45"/><circle cx="31.5" cy="23.5" r="2" fill="#f08080" fill-opacity=".45"/></svg>';
+  // CGテーマでは、3DCGで作ったもりぞー(24コマの回転画像 assets/morizo-cg.webp)を使う
+  var CG = document.documentElement.classList.contains('cg');
+  var REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var FIG = CG ? '<i class="mz3d" aria-hidden="true"></i>' : SVG;
   var cands = [].slice.call(document.querySelectorAll('main .theme, .theme-grid .theme, a.kpi, .org, .mini-card, .award, .rnow, .hobby, .place-group, .chart, .str, .hub-col, .spots, .gm-help li, .art-frame, .contact-box, .news, .gallery figure, .pn a'))
     .filter(function(el){ var r = el.getBoundingClientRect(); return r.width > 140 && r.height > 70; });
   if (!cands.length) return;
@@ -114,7 +118,7 @@ document.querySelectorAll('.spots').forEach(function(g){
   var m = document.createElement('span');
   m.className = 'morizo ' + spots[Math.floor(Math.random() * spots.length)] + (found[key] ? ' done' : '');
   m.setAttribute('role', 'button'); m.setAttribute('tabindex', '0'); m.setAttribute('aria-label', 'かくれている もりぞー');
-  m.innerHTML = SVG; host.appendChild(m);
+  m.innerHTML = FIG; host.appendChild(m);
   var toastEl = null, toastT = 0, badge = null, panel = null;
   function say(msg){
     if (!toastEl) { toastEl = document.createElement('div'); toastEl.className = 'hunt-toast'; toastEl.setAttribute('role', 'status'); document.body.appendChild(toastEl); }
@@ -123,7 +127,7 @@ document.querySelectorAll('.spots').forEach(function(g){
   function list(){
     return (found[key] ? '' : '<button type="button" class="hunt-hintbtn">🔍 このページのヒントを見る</button>') +
       '<p>各ページのどこかに、もりぞーが1人かくれています。見つけたページに ✓ がつきます。</p><ul>' + KEYS.map(function(k){
-      return '<li><a href="' + k + '.html"><span>' + PAGES[k] + '</span><span>' + (found[k] ? '✓' : '?') + '</span></a></li>';
+      return '<li><a href="' + k + '.html"><span>' + PAGES[k] + '</span><b class="hk' + (found[k] ? ' ok">✓' : '">?') + '</b></a></li>';
     }).join('') + '</ul>';
   }
   function showBadge(){
@@ -142,11 +146,53 @@ document.querySelectorAll('.spots').forEach(function(g){
         mzTrack('morizo_hint', { page: key });
       });
     }
-    badge.innerHTML = SVG + 'もりぞー ' + count() + '/' + KEYS.length;
+    badge.innerHTML = FIG + '<span>もりぞー ' + count() + '/' + KEYS.length + '</span>';
+    badge.style.setProperty('--p', count() / KEYS.length);
     badge.setAttribute('aria-label', 'もりぞーを見つけたページ: ' + count() + '/' + KEYS.length);
   }
+  // 見つけたとき(CG): 光の粒がはじける
+  function sparks(){
+    if (!CG || REDUCE) return;
+    var r = m.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, C = ['#4cf0a8', '#5ad1ff', '#b98cff', '#ffd54f'];
+    var ring = document.createElement('i'); ring.className = 'mz-ring'; ring.style.left = cx + 'px'; ring.style.top = cy + 'px';
+    document.body.appendChild(ring); setTimeout(function(){ ring.remove(); }, 900);
+    for (var i = 0; i < 18; i++) {
+      var s = document.createElement('i'), a = i / 18 * Math.PI * 2, d = 36 + Math.random() * 30;
+      s.className = 'mz-spark'; s.style.left = cx + 'px'; s.style.top = cy + 'px'; s.style.color = s.style.background = C[i % C.length];
+      s.style.setProperty('--dx', (Math.cos(a) * d).toFixed(1) + 'px'); s.style.setProperty('--dy', (Math.sin(a) * d).toFixed(1) + 'px');
+      document.body.appendChild(s); setTimeout(function(el){ el.remove(); }, 1000, s);
+    }
+  }
+  // コンプリート(CG): 画面いっぱいの光の花火
+  function fireworks(){
+    var cv = document.createElement('canvas'); cv.className = 'mz-fw'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
+    var dpr = Math.min(devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight; cv.width = W * dpr; cv.height = H * dpr;
+    var ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
+    var C = ['#4cf0a8', '#5ad1ff', '#b98cff', '#ffd54f', '#ff7ab6'], P = [], t0 = 0, last = 0, next = 0;
+    function burst(){
+      var x = W * (0.15 + Math.random() * 0.7), y = H * (0.15 + Math.random() * 0.35), c = C[Math.floor(Math.random() * C.length)], n = 70;
+      for (var i = 0; i < n; i++) { var a = i / n * Math.PI * 2, v = 110 + Math.random() * 170; P.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1, c: i % 6 ? c : '#ffffff' }); }
+    }
+    function f(ts){
+      if (!t0) t0 = last = ts;
+      var dt = Math.min((ts - last) / 1000, 0.05), el = ts - t0; last = ts;
+      if (el < 2600 && el >= next) { burst(); next += 360; }
+      ctx.globalCompositeOperation = 'destination-out'; ctx.globalAlpha = 1; ctx.fillStyle = 'rgba(0,0,0,.2)'; ctx.fillRect(0, 0, W, H);
+      ctx.globalCompositeOperation = 'lighter';
+      P = P.filter(function(p){
+        p.vy += 80 * dt; p.vx *= 0.985; p.vy *= 0.985; p.x += p.vx * dt; p.y += p.vy * dt; p.l -= dt * 0.55;
+        if (p.l <= 0) return false;
+        ctx.fillStyle = p.c; ctx.globalAlpha = p.l * 0.22; ctx.beginPath(); ctx.arc(p.x, p.y, 6, 0, 7); ctx.fill();
+        ctx.globalAlpha = p.l; ctx.beginPath(); ctx.arc(p.x, p.y, 1.8, 0, 7); ctx.fill();
+        return true;
+      });
+      if (el < 4600) requestAnimationFrame(f); else cv.remove();
+    }
+    requestAnimationFrame(f);
+  }
   function celebrate(){
-    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (REDUCE) return;
+    if (CG) { fireworks(); return; }
     var C = ['#3c9a3f', '#8cc63f', '#ffd54f', '#e07b24', '#2f7fc1', '#f06292'];
     for (var i = 0; i < 60; i++) {
       var c = document.createElement('i'); c.className = 'confetti';
@@ -158,7 +204,7 @@ document.querySelectorAll('.spots').forEach(function(g){
     e.preventDefault(); e.stopPropagation();
     var first = !found[key]; found[key] = 1; save();
     if (first) mzTrack('morizo_found', { page: key, found_count: count() });
-    m.classList.remove('jump'); void m.offsetWidth; m.classList.add('jump', 'done');
+    m.classList.remove('jump'); void m.offsetWidth; m.classList.add('jump', 'done'); sparks();
     var n = count(), N = KEYS.length;
     say(first ? (n === N ? '🎉 コンプリート! 全ページのもりぞーを見つけました!' : 'もりぞーを見つけた! (' + n + '/' + N + 'ページ)') : 'このページのもりぞーは、もう見つけたよ (' + n + '/' + N + ')');
     showBadge();

@@ -195,3 +195,41 @@
 .cg .gm-ver button{background:var(--glass);border-color:var(--line);color:var(--text);backdrop-filter:blur(10px)}
 .cg .gm-ver button:hover{border-color:rgba(76,240,168,.6)}
 .cg .gm-ver button.on{background:linear-gradient(135deg,#4cf0a8,#5ad1ff);border-color:transparent;color:#03140c;box-shadow:0 0 22px -4px rgba(76,240,168,.7)}
+/* ---- もりぞーを探せ(CG): 3DCGのフィギュアになったもりぞー */
+.cg .morizo{width:44px;height:55px;filter:drop-shadow(0 6px 5px rgba(0,0,0,.55)) drop-shadow(0 0 10px rgba(76,240,168,.28))}
+.cg .morizo.peek-tr,.cg .morizo.peek-tl{top:-40px}
+.cg .mz3d{display:block;width:100%;height:100%;background:url(morizo-cg.webp) 0 0/2400% 100% no-repeat}
+.cg .morizo .mz3d{animation:mz3d-look 8s step-end infinite}
+.cg .morizo::after{content:"";position:absolute;left:50%;bottom:-5px;width:38px;height:11px;transform:translateX(-50%);border-radius:50%;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(76,240,168,.65),rgba(90,209,255,.18) 60%,transparent)}
+.cg .morizo.done{opacity:.75}
+.cg .morizo.done::before{content:"✓";position:absolute;right:-7px;top:-5px;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:900;color:#03140c;
+  background:linear-gradient(135deg,#4cf0a8,#5ad1ff);box-shadow:0 0 10px rgba(76,240,168,.8)}
+.cg .morizo.jump{animation:mz3d-jump .8s cubic-bezier(.3,.7,.4,1)}
+.cg .morizo.jump .mz3d{animation:mz3d-spin .8s steps(24) 1}
+.cg .morizo.hint{animation:mz3d-hint .9s ease-in-out 5}
+/* 1コマ = 100/23 %。ふだんはときどき左右を見まわす */
+@keyframes mz3d-look{0%{background-position-x:0}70%{background-position-x:4.348%}72%{background-position-x:8.696%}78%{background-position-x:4.348%}80%{background-position-x:0}
+  86%{background-position-x:95.652%}88%{background-position-x:91.304%}94%{background-position-x:95.652%}96%{background-position-x:0}}
+@keyframes mz3d-spin{from{background-position-x:0}to{background-position-x:104.348%}}
+@keyframes mz3d-jump{35%{transform:translateY(-26px) scale(1.2)}70%{transform:translateY(0) scale(.95)}100%{transform:none}}
+@keyframes mz3d-hint{50%{transform:scale(1.5);filter:drop-shadow(0 0 12px #4cf0a8) drop-shadow(0 0 5px #5ad1ff)}}
+.mz-spark{position:fixed;z-index:165;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;pointer-events:none;box-shadow:0 0 10px 2px currentColor;animation:mz-spark .85s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes mz-spark{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.mz-ring{position:fixed;z-index:165;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2px solid #4cf0a8;pointer-events:none;
+  box-shadow:0 0 16px #4cf0a8,inset 0 0 10px rgba(90,209,255,.6);animation:mz-ring .75s ease-out forwards}
+@keyframes mz-ring{to{transform:scale(5);opacity:0}}
+.mz-fw{position:fixed;inset:0;width:100%;height:100%;z-index:170;pointer-events:none}
+.cg .hunt-badge{padding:3px 14px 3px 6px;overflow:hidden;background:rgba(8,14,24,.82);border:1px solid rgba(76,240,168,.38);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 0 24px -8px rgba(76,240,168,.75),0 10px 24px -10px rgba(0,0,0,.8)}
+.cg .hunt-badge .mz3d{width:28px;height:35px;flex:none}
+.cg .hunt-badge:hover .mz3d{animation:mz3d-spin .8s steps(24) 1}
+.cg .hunt-badge::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:calc(var(--p,0) * 100%);background:linear-gradient(90deg,#4cf0a8,#5ad1ff);box-shadow:0 0 8px #4cf0a8}
+.cg .hunt-panel{background:rgba(8,14,24,.92);border-color:rgba(76,240,168,.3);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 0 30px -10px rgba(76,240,168,.6),0 20px 40px -12px rgba(0,0,0,.85)}
+.cg .hunt-panel .hk{font-family:var(--f-tech);color:var(--muted)}
+.cg .hunt-panel .hk.ok{color:#4cf0a8;text-shadow:0 0 8px rgba(76,240,168,.85)}
+.cg .hunt-hintbtn,.cg .hunt-hintbtn:hover{background:linear-gradient(135deg,#4cf0a8,#5ad1ff);color:#03140c;box-shadow:0 0 18px -6px rgba(76,240,168,.85)}
+.cg .hunt-hintbtn:hover{filter:brightness(1.08)}
+.cg .hunt-toast{background:rgba(8,14,24,.92);border:1px solid rgba(76,240,168,.45);box-shadow:0 0 26px -6px rgba(76,240,168,.65);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+@media (prefers-reduced-motion:reduce){.cg .morizo .mz3d,.cg .morizo.jump .mz3d,.cg .hunt-badge:hover .mz3d{animation:none}}
