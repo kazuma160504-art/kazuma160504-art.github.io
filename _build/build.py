@@ -1418,7 +1418,7 @@ index += FOOT
 write('index.html', inline_icons(index))
 
 # ---------------------------------------------------------------- ゲーム(もりぞうクエスト)
-game_desc = 'ゲームで振り返る 森一真のあゆみ。思い出を集めて走るラン(2D・3D・CGハイグラフィックから選べる)、全10問のクイズ、思い出カード(神経衰弱)の3つのあそび。'
+game_desc = 'ゲームで振り返る 森一真のあゆみ。思い出を集めて走るラン(2D・3D・CGハイグラフィックから選べる)、3DCGスタジオでパネルを取り合う陣取りクイズ、思い出カード(神経衰弱)の3つのあそび。'
 game = head('もりぞうクエスト | 森 一真', game_desc, 'game.html', 'game', '<link rel="stylesheet" href="assets/game.css">\n')
 game += '''<section class="page-hero">
   <img class="nature tr" src="assets/nature/leaves-hanging.webp" alt="">
@@ -1451,12 +1451,13 @@ game += '''<section class="page-hero">
   <div class="game g3" id="game3d" hidden></div>
   <div class="gm-toast" id="gm-toast" role="status" aria-live="polite"></div>
   </div>
-  <div id="mode-quiz" class="mg-panel" hidden><div class="mg-box" id="quiz-box"></div></div>
+  <div id="mode-quiz" class="mg-panel" hidden><div class="mg-box" id="quiz-box"></div><div class="q3" id="quiz3d" hidden></div></div>
   <div id="mode-memory" class="mg-panel" hidden><div class="mg-box" id="memory-box"></div></div>
   <ul class="gm-help">
-    <li><b>3つのあそび</b>🏃 ラン(思い出を集めて走る)・❓ クイズ(全10問)・🃏 思い出カード(神経衰弱)。どれでも森一真のあゆみを振り返れます。</li>
+    <li><b>3つのあそび</b>🏃 ラン(思い出を集めて走る)・❓ クイズ(3Dパネルバトル / ふつうの全10問)・🃏 思い出カード(神経衰弱)。どれでも森一真のあゆみを振り返れます。</li>
     <li><b>ランのあそびかた</b>画面をタップ(パソコンはスペースキー)でジャンプ。空中でもう1回ジャンプでき、浮かぶ足場にも乗れます。コースは遊ぶたびに変わります。</li>
     <li><b>2D・3D・CGを選べる</b>ランは見た目を3種類から選べます。3Dは奥へ走るラン(左右スワイプ / ← → でレーン移動)、CGは光と影のきれいなハイグラフィック版。ルールと思い出は同じです。</li>
+    <li><b>陣取りクイズ</b>3DCGのスタジオで、AIライバルとパネルを取り合うクイズ。4択に正解するとパネルを1枚とれて、相手のパネルを自分の色ではさむとひっくり返せます。数字キー1〜4でも答えられます。</li>
     <li><b>思い出アイテム</b>浮かんでいる丸いアイテムが、森一真の実際のできごと。集めると年ごとに振り返れます。</li>
     <li><b>✨とコンボ</b>✨を続けて取るとコンボがつながり、点数が最大5倍に。⭐を取ると「活発性ダッシュ」で無敵になり、障害物をなぎ倒せます。</li>
     <li><b>障害物とハート</b>締切や教科書、空飛ぶ🐝にぶつかるとハートが減ります。💖でハート回復。ゴールは2026年10月の学会発表!</li>
@@ -1627,7 +1628,7 @@ document.querySelectorAll('.spots').forEach(function(g){
   // 見つけたとき(CG): 光の粒がはじける
   function sparks(){
     if (!CG || REDUCE) return;
-    var r = m.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, C = ['#4cf0a8', '#5ad1ff', '#b98cff', '#ffd54f'];
+    var r = m.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, C = ['#a8e65a', '#4fcf6b', '#e9f99a', '#ffd54f'];
     var ring = document.createElement('i'); ring.className = 'mz-ring'; ring.style.left = cx + 'px'; ring.style.top = cy + 'px';
     document.body.appendChild(ring); setTimeout(function(){ ring.remove(); }, 900);
     for (var i = 0; i < 18; i++) {
@@ -1642,7 +1643,7 @@ document.querySelectorAll('.spots').forEach(function(g){
     var cv = document.createElement('canvas'); cv.className = 'mz-fw'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
     var dpr = Math.min(devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight; cv.width = W * dpr; cv.height = H * dpr;
     var ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
-    var C = ['#4cf0a8', '#5ad1ff', '#b98cff', '#ffd54f', '#ff7ab6'], P = [], t0 = 0, last = 0, next = 0;
+    var C = ['#a8e65a', '#4fcf6b', '#e9f99a', '#ffd54f', '#7be0a0'], P = [], t0 = 0, last = 0, next = 0;
     function burst(){
       var x = W * (0.15 + Math.random() * 0.7), y = H * (0.15 + Math.random() * 0.35), c = C[Math.floor(Math.random() * C.length)], n = 70;
       for (var i = 0; i < n; i++) { var a = i / n * Math.PI * 2, v = 110 + Math.random() * 170; P.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1, c: i % 6 ? c : '#ffffff' }); }

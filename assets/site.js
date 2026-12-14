@@ -153,7 +153,7 @@ document.querySelectorAll('.spots').forEach(function(g){
   // 見つけたとき(CG): 光の粒がはじける
   function sparks(){
     if (!CG || REDUCE) return;
-    var r = m.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, C = ['#4cf0a8', '#5ad1ff', '#b98cff', '#ffd54f'];
+    var r = m.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, C = ['#a8e65a', '#4fcf6b', '#e9f99a', '#ffd54f'];
     var ring = document.createElement('i'); ring.className = 'mz-ring'; ring.style.left = cx + 'px'; ring.style.top = cy + 'px';
     document.body.appendChild(ring); setTimeout(function(){ ring.remove(); }, 900);
     for (var i = 0; i < 18; i++) {
@@ -168,7 +168,7 @@ document.querySelectorAll('.spots').forEach(function(g){
     var cv = document.createElement('canvas'); cv.className = 'mz-fw'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
     var dpr = Math.min(devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight; cv.width = W * dpr; cv.height = H * dpr;
     var ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
-    var C = ['#4cf0a8', '#5ad1ff', '#b98cff', '#ffd54f', '#ff7ab6'], P = [], t0 = 0, last = 0, next = 0;
+    var C = ['#a8e65a', '#4fcf6b', '#e9f99a', '#ffd54f', '#7be0a0'], P = [], t0 = 0, last = 0, next = 0;
     function burst(){
       var x = W * (0.15 + Math.random() * 0.7), y = H * (0.15 + Math.random() * 0.35), c = C[Math.floor(Math.random() * C.length)], n = 70;
       for (var i = 0; i < n; i++) { var a = i / n * Math.PI * 2, v = 110 + Math.random() * 170; P.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1, c: i % 6 ? c : '#ffffff' }); }

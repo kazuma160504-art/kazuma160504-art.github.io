@@ -23,6 +23,7 @@
     tabs.forEach(function (b) { var on = b.getAttribute('data-mode') === mode; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
     Object.keys(panels).forEach(function (k) { panels[k].hidden = k !== mode; });
     if (mode !== 'run') document.dispatchEvent(new Event('morizo:pause'));
+    if (mode !== 'quiz') close3d();
     else window.dispatchEvent(new Event('resize'));
     if (mode === 'quiz' && !quiz.started) quizIntro();
     if (mode === 'memory' && !mem.started) memIntro();
@@ -40,13 +41,13 @@
   var quiz = { started: false, list: [], i: 0, score: 0, right: 0, streak: 0, timer: 0, left: 0, answered: false };
   var Q_TIME = 12;
 
-  function makeQuestions() {
+  function makeQuestions(n) {
     var qs = [], used = {};
     function fresh(pool) {
       for (var k = 0; k < 40; k++) { var it = pool[Math.floor(Math.random() * pool.length)]; if (!used[it.t]) { used[it.t] = 1; return it; } }
       return pool[Math.floor(Math.random() * pool.length)];
     }
-    while (qs.length < 10) {
+    while (qs.length < (n || 10)) {
       var r = Math.random(), it, y, opts;
       if (r < 0.4) {
         it = fresh(DATED); y = yearOf(it);
@@ -72,9 +73,49 @@
   function quizIntro() {
     var best = +store('morizo-quiz-best') || 0;
     qBox.innerHTML = '<p class="mg-kicker">QUIZ</p><h2>もりぞうクイズ</h2>' +
-      '<p class="mg-lead">森一真のあゆみから全10問。早く答えるほど高得点、連続正解でボーナス!</p>' +
-      (best ? '<p class="mg-best">ハイスコア ★ ' + best + '</p>' : '') +
-      '<button class="btn btn-primary mg-start" type="button" data-q="start">▶ スタート</button>';
+      (can3d ? '<p class="mg-lead">3DCGのスタジオで、AIライバルとパネルを取り合う<b>陣取りクイズ</b>。サクッと遊べる<b>ふつうのクイズ</b>(全10問)もあります。</p>' +
+        '<div class="mg-btns"><button class="btn btn-primary mg-start mg-3d" type="button" data-q="p3d">🎬 3Dパネルバトル</button>' +
+        '<button class="btn btn-ghost" type="button" data-q="start">▶ ふつうのクイズ</button></div>'
+        : '<p class="mg-lead">森一真のあゆみから全10問。早く答えるほど高得点、連続正解でボーナス!</p>' +
+        '<button class="btn btn-primary mg-start" type="button" data-q="start">▶ スタート</button>') +
+      (best ? '<p class="mg-best">ふつうのクイズのハイスコア ★ ' + best + '</p>' : '');
+  }
+
+  // ---- 3Dパネルバトル(assets/quiz3d.js)。選んだときだけ読み込む。表示できない端末は、ふつうのクイズへ
+  var q3El = document.getElementById('quiz3d'), q3 = null, q3token = 0;
+  var can3d = !!q3El && (function () {
+    try { var c = document.createElement('canvas'); return 'noModule' in document.createElement('script') && !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; }
+  })();
+  function start3d() {
+    if (!can3d || !window.mzQuiz3d) { quizStart(); return; }
+    var my = ++q3token;
+    qBox.hidden = true; q3El.hidden = false;
+    q3El.innerHTML = '<div class="q3-wait"><span class="g3-spin"></span><p>3Dスタジオを準備中…</p></div>';
+    window.mzTrack && mzTrack('quiz3d_open', {});
+    window.mzQuiz3d(q3El, {
+      make: makeQuestions, more: more, onExit: exit3d,
+      track: function (n, d) { window.mzTrack && mzTrack(n, d); }
+    }).then(function (c) {
+      if (my !== q3token) { c.destroy(); return; }
+      q3 = c;
+      try { q3El.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {}
+    }, function (err) {
+      if (window.console) console.error(err);
+      if (my !== q3token) return;
+      can3d = false; close3d(); quizStart();
+    });
+  }
+  function close3d() {
+    q3token++;
+    if (q3) { try { q3.destroy(); } catch (e) {} q3 = null; }
+    if (q3El) { q3El.hidden = true; q3El.innerHTML = ''; }
+    qBox.hidden = false;
+  }
+  function exit3d(mode) {
+    close3d();
+    if (mode === 'classic') quizStart();
+    else if (mode === 'memory') show('memory', true);
+    else quizIntro();
   }
   function quizStart() {
     quiz.started = true; quiz.list = makeQuestions(); quiz.i = 0; quiz.score = 0; quiz.right = 0; quiz.streak = 0;
@@ -123,6 +164,7 @@
       '<p class="mg-big">★ ' + quiz.score + '</p>' + (isBest ? '<p class="mg-best">🎉 ハイスコア更新!</p>' : (best ? '<p class="mg-best">ハイスコア ★ ' + best + '</p>' : '')) +
       '<p class="mg-title">称号: ' + title + '</p>' +
       '<div class="mg-btns"><button class="btn btn-primary" type="button" data-q="start">もう一度</button>' +
+      (can3d ? '<button class="btn btn-ghost" type="button" data-q="p3d">🎬 3Dパネルバトル</button>' : '') +
       '<button class="btn btn-ghost" type="button" data-go="memory">🃏 思い出カードであそぶ</button><button class="btn btn-ghost" type="button" data-go="run">🏃 ランであそぶ</button></div>';
   }
   qBox.addEventListener('click', function (e) {
@@ -131,6 +173,7 @@
     else if (q) {
       var v = q.getAttribute('data-q');
       if (v === 'start') quizStart();
+      else if (v === 'p3d') start3d();
       else if (v === 'next') { quiz.i++; if (quiz.i < quiz.list.length) quizAsk(); else quizEnd(); }
     }
   });

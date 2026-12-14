@@ -766,7 +766,7 @@ function createGame(root, V, A) {
 
     // 思い出アイテム
     items.forEach((o) => {
-      const g = orb(o.it.e, hq ? '#4cf0a8' : '#3c9a3f', '#fff6b0');
+      const g = orb(o.it.e, hq ? '#a8e65a' : '#3c9a3f', '#fff6b0');
       const lbl = sprite(textTex([{ t: o.it.d, size: 40, color: '#1e3322', stroke: 'rgba(255,255,255,.95)' }], 256, 64), 1, { stage: true, order: 4 });
       lbl.scale.set(1.5, 0.375, 1); lbl.position.y = 0.95; g.add(lbl);
       g.position.set(o.x * U, o.h * U, o.z * U); level.add(g); o.g = g;
@@ -834,7 +834,7 @@ function createGame(root, V, A) {
       const micH = mesh(G('micH', () => new THREE.SphereGeometry(0.07, 12, 8)), M('#555', { m: 0.8, r: 0.3 })); micH.position.set(0.12, 2.07, 0);
       pod.add(stageB, desk, mic, micH);
       const em = sprite(emojiTex(GOAL.e), 1.6, { stage: true }); em.position.set(0.3, 3.4, 0); pod.add(em);
-      const scr = signBoard([{ t: '第85回 日本公衆衛生学会総会', size: 46, color: '#ffffff' }, { t: '2026.10 東京 ／ 口演発表', size: 36, color: '#c8ffe6' }], 4.4, 1.3, { bg: '#123a2a', border: '#4cf0a8', radius: 24 });
+      const scr = signBoard([{ t: '第85回 日本公衆衛生学会総会', size: 46, color: '#ffffff' }, { t: '2026.10 東京 ／ 口演発表', size: 36, color: '#e6fbc8' }], 4.4, 1.3, { bg: '#123a2a', border: '#a8e65a', radius: 24 });
       scr.position.set(-1.2, 3.6, lanes ? 0 : -1.6); scr.rotation.y = lanes ? -Math.PI / 2 : 0; pod.add(scr);
       level.add(pod); goalFx = em;
     }

@@ -1,4 +1,7 @@
 // もりぞうラン: 「2D / 3D / CG」の切り替え。3D・CG版は選んだときだけ読み込む(ページを重くしない)
+// もりぞうクイズの「3Dパネルバトル」も、選んだときだけ読み込む(minigames.js から呼ぶ)
+window.mzQuiz3d = async (el, api) => (await import('./quiz3d.js')).mount(el, api);
+
 const bar = document.querySelector('.gm-ver');
 const g2 = document.getElementById('game');
 const g3 = document.getElementById('game3d');
