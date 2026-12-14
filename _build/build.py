@@ -560,7 +560,7 @@ def menu(cur):
 def head(title, desc, path='', cur='', extra=''):
     url = SITE + path
     return f'''<!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="cg">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -578,14 +578,15 @@ def head(title, desc, path='', cur='', extra=''):
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="森 一真 公式プロフィール — 医学生・研究員・地域活動">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f3f9ec">
+<meta name="theme-color" content="#05080f">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/cg.css">
 <noscript><style>.fade{{opacity:1;transform:none}}</style></noscript>
 {GTM_HEAD}{GA_TAG}{extra}</head>
 <body>
@@ -610,6 +611,7 @@ FOOT = '''<footer>
 </footer>
 <div class="lightbox" id="lightbox"><figure><img alt=""><figcaption></figcaption></figure></div>
 <script src="assets/site.js"></script>
+<script src="assets/cg.js"></script>
 </body>
 </html>
 '''
@@ -1647,6 +1649,7 @@ document.querySelectorAll('.spots').forEach(function(g){
   // 見出しの背景に、ひらひら舞う葉っぱ(画面に見えている間だけ動かす)
   var COLORS = ['#8cc63f', '#6db552', '#a6d68f', '#3c9a3f', '#c5e1a5', '#e6c75a'];
   document.querySelectorAll('.hero, .page-hero').forEach(function(sec){
+    if (document.documentElement.classList.contains('cg')) return; // CGテーマでは葉っぱの代わりに3DCG(assets/cg.js)
     if (!('IntersectionObserver' in window)) return;
     var cv = document.createElement('canvas'); cv.className = 'leaf-fx'; cv.setAttribute('aria-hidden', 'true'); sec.appendChild(cv);
     var ctx = cv.getContext('2d'), W = 0, H = 0, dpr = 1, raf = 0, on = false, last = 0, leaves = [];

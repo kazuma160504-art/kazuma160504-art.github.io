@@ -182,6 +182,7 @@ document.querySelectorAll('.spots').forEach(function(g){
   // 見出しの背景に、ひらひら舞う葉っぱ(画面に見えている間だけ動かす)
   var COLORS = ['#8cc63f', '#6db552', '#a6d68f', '#3c9a3f', '#c5e1a5', '#e6c75a'];
   document.querySelectorAll('.hero, .page-hero').forEach(function(sec){
+    if (document.documentElement.classList.contains('cg')) return; // CGテーマでは葉っぱの代わりに3DCG(assets/cg.js)
     if (!('IntersectionObserver' in window)) return;
     var cv = document.createElement('canvas'); cv.className = 'leaf-fx'; cv.setAttribute('aria-hidden', 'true'); sec.appendChild(cv);
     var ctx = cv.getContext('2d'), W = 0, H = 0, dpr = 1, raf = 0, on = false, last = 0, leaves = [];
