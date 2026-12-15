@@ -896,7 +896,8 @@ AYUMI = [
               ('08', '佐賀県の孤独・孤立対策 官民連携プラットフォームの交流会に参加', 'research'),
               ('09', 'アバンセで、フレイル予防の健康セミナーの講師', 'education'),
               ('09', '肝臓の国際共同研究(メタ解析)に参加', 'publications'),
-              ('10', '第85回 日本公衆衛生学会総会(東京)で口演(10月30日)', 'publications')]),
+              ('10', '第85回 日本公衆衛生学会総会(東京)で口演(10月30日)', 'publications'),
+              ('12', '佐賀大学の教養の授業で、2・3年生に「地域に、学生がいるということ」を話す', 'education')]),
     ('これから', [('2026.11', '新しいラジオ番組「がばいっこ、よかよか、ラジオ」がスタート', 'community'),
                   ('2026.11', '佐賀大学同窓会フェスに、2年続けて出展', 'scs'),
                   ('2026.11', '吟剣詩舞道大会に、合吟で出場', 'hobbies'),
@@ -1066,6 +1067,13 @@ edu = f'''    <div class="org-grid">
         <p>万博の催事「inochiのペイフォワードWeek Presented by 中外製薬」(ギャラリーWEST)のステージに、学生団体Vcanのメンバーとして登壇しました。中高生への出張授業「中高ツアー」を軸にした、子宮頸がん・HPVワクチンの啓発の取り組みを、1日2回の発表で伝えました。</p>
         <span class="card-link"><a class="il" href="https://inochi-payitforward.com/event8-details/" target="_blank" rel="noopener">イベントのページ →</a></span>
       </div>
+      <div class="org fade">
+        <img class="org-img" src="assets/photos/saga-u-class-2026.webp" alt="授業のスライドの表紙「地域に、学生がいるということ」(2026年12月9日)" loading="lazy">
+        <span class="tag">UNIVERSITY</span>
+        <h4>佐賀大学の教養の授業で講師(2026年12月)</h4>
+        <p>佐賀大学の2・3年生が、プロボノ(学びや得意なことを、地域の課題の解決に活かす活動)を学ぶ教養の授業(全5回)。12月9日の第3回で、SCSとして「地域に、学生がいるということ」をテーマにお話ししました。</p>
+        <p>本庄公民館の地域カフェ「さんどカフェ」の代表の方のお話、SCSの紹介、フレイル予防の体験(コグニサイズとスクワット)をまじえて、地域に出ると「ハードルが下がる」「主体性が身につく」「小さな成功体験が積み重なる」こと、地域は自己成長の場であることを伝えました。最後に、さんどカフェへの参加も呼びかけました。</p>
+      </div>
 {vcan}      <div class="org fade">
         <img class="org-img" src="assets/photos/doshisha-class.webp" alt="同志社中学校での授業のあと、会場で笑顔の森一真(生徒さんはぼかしています)" loading="lazy">
         <span class="tag">SCHOOL</span>
@@ -1170,7 +1178,7 @@ edu = f'''    <div class="org-grid">
 # カードの見出しから分類(複数可): hpv=HPVワクチン啓発 / school=学校・子ども / talk=講演・発表 / local=地域
 EDU_CATS = [('万博', 'hpv talk'), ('中高ツアー', 'hpv school'), ('同志社', 'hpv school'), ('西与賀', 'school'), ('地域での健康講演', 'local talk'), ('交流ゼミナール', 'local talk'),
             ('じぶんごとcafé', 'hpv local'), ('市役所', 'hpv local'), ('春フェス', 'hpv local'), ('防煙教室', 'school'), ('Student Researcher', 'talk'),
-            ('医療人へのとびら', 'school'), ('メディカルラリー', 'school local'), ('本庄小学校', 'school'), ('人生手術室', 'talk'), ('プレコンセプション', 'school local'), ('両親学級', 'local')]
+            ('医療人へのとびら', 'school'), ('佐賀大学の教養', 'local talk'), ('メディカルラリー', 'school local'), ('本庄小学校', 'school'), ('人生手術室', 'talk'), ('プレコンセプション', 'school local'), ('両親学級', 'local')]
 def edu_cat(m):
     h4 = re.search(r'<h4>(.*?)</h4>', edu[m.end():]).group(1)
     cat = next((c for k, c in EDU_CATS if k in h4), 'local')
@@ -1352,6 +1360,7 @@ tiles = '    <div class="theme-grid">\n' + '\n'.join(
     for n, (k, ic, en, t, d) in enumerate(THEMES, 1)) + '\n    </div>\n'
 
 news = '''    <div class="news fade">
+      <a href="education.html"><time>2026.12</time><span>佐賀大学の教養の授業で、2・3年生に「地域に、学生がいるということ」をお話ししました</span><i data-lucide="chevron-right"></i></a>
       <a href="publications.html"><time>2026.10</time><span>第85回日本公衆衛生学会総会で、押しボタンを使った災害時の安否確認訓練について口演発表(10月30日)</span><i data-lucide="chevron-right"></i></a>
       <a href="publications.html"><time>2026.08</time><span>共著論文が The American Journal of Cardiology に掲載</span><i data-lucide="chevron-right"></i></a>
       <a href="awards.html"><time>2026.07</time><span>SCSとして佐賀県CSO"志"支援金に採択されました</span><i data-lucide="chevron-right"></i></a>
