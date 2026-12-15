@@ -545,7 +545,7 @@ THEMES = [
     ('awards',    'trophy',        'AWARDS',    '実績・表彰',         'CSO志支援金、国際ソロプチミスト表彰、大臣からの手紙ほか。'),
     ('media',     'newspaper',     'MEDIA',     'メディア・掲載',     'サガテレビでの放映、大学の公式発表、新聞・ラジオ。'),
     ('hobbies',   'palette',       'HOBBIES',   '趣味・アート',       '切り絵(美術館展示)・詩吟(吟道摂楠流1級)・少林寺拳法(全国大会出場)・ピックルボール部の設立。'),
-    ('creative',  'clapperboard',  'CREATIVE',  '動画編集・執筆',     'GREEN VIBES CHANNEL運営、ショート動画編集、Kindle・note。'),
+    ('creative',  'clapperboard',  'CREATIVE',  '動画編集・執筆',     'GREEN VIBES CHANNEL・解剖学講座・勉強まとめ・占いのアカウント運営、ショート動画編集、Kindle・note。'),
     ('gallery',   'images',        'GALLERY',   'ギャラリー',         '団地のサロン、夏祭り、小学校、地域イベント。活動の写真集。'),
     ('contact',   'mail',          'CONTACT',   '連絡先・SNS',        'メール・SNS・各種サイトへのリンクと、このページのQRコード。'),
 ]
@@ -1253,13 +1253,43 @@ yt = '''    <div class="yt-card fade">
       </div>
     </div>
 '''
+accounts = '''    <h3 class="works-sub fade" style="margin-top:48px">運営している発信アカウント</h3>
+    <p class="act-lead fade" style="margin-bottom:18px">テーマごとにアカウントを分けて、学びや読みものを発信しています。</p>
+    <div class="org-grid">
+      <div class="org fade" style="padding-top:26px">
+        <span class="tag">ANATOMY</span>
+        <h4>今日から使える解剖学</h4>
+        <p>医学部で学んでいる解剖学を、図解でわかりやすく届ける講座(全16回)。noteの記事(色分けのCG図解つき)を中心に、YouTubeショートとInstagramでも発信しています。</p>
+        <span class="card-link" style="display:flex;flex-wrap:wrap;gap:6px 18px"><a class="il" href="https://note.com/kyokara_anatomy" target="_blank" rel="noopener">note →</a><a class="il" href="https://www.youtube.com/@kyokara_anatomy" target="_blank" rel="noopener">YouTube →</a><a class="il" href="https://www.instagram.com/kyokara_anatomy/" target="_blank" rel="noopener">Instagram →</a></span>
+      </div>
+      <div class="org fade" style="padding-top:26px">
+        <span class="tag">STUDY</span>
+        <h4>みずきの勉強まとめ</h4>
+        <p>日本史・世界史・地理・数学などの勉強のまとめを発信する学習アカウント。noteの記事とマガジン、Instagramの図解とリールのほか、Brain・Tipsで勉強まとめを、ココナラで記事作成を出品しています。BOOTHではイラスト素材を販売しています。</p>
+        <span class="card-link" style="display:flex;flex-wrap:wrap;gap:6px 18px"><a class="il" href="https://note.com/study_matome_jp" target="_blank" rel="noopener">note →</a><a class="il" href="https://www.instagram.com/study_matome_jp/" target="_blank" rel="noopener">Instagram →</a><a class="il" href="https://brain-market.com/u/study_matome_jp" target="_blank" rel="noopener">Brain →</a><a class="il" href="https://tips.jp/u/study_matome_jp" target="_blank" rel="noopener">Tips →</a><a class="il" href="https://coconala.com/services/4539598" target="_blank" rel="noopener">ココナラ →</a><a class="il" href="https://studymatomejp.booth.pm/" target="_blank" rel="noopener">BOOTH →</a></span>
+      </div>
+      <div class="org fade" style="padding-top:26px">
+        <span class="tag">FORTUNE</span>
+        <h4>図星ラボ(占い)</h4>
+        <p>占いの読みものを発信するアカウント。noteで九星気学のシリーズ、12星座×血液型、タロット入門などを公開し、YouTubeでは夢占いのショート動画を発信しています。占いの電子書籍『まるごと占い大全』もKindleで出版しました。</p>
+        <span class="card-link" style="display:flex;flex-wrap:wrap;gap:6px 18px"><a class="il" href="https://note.com/zuboshi_lab" target="_blank" rel="noopener">note →</a><a class="il" href="https://www.youtube.com/@zuboshilab" target="_blank" rel="noopener">YouTube →</a></span>
+      </div>
+      <div class="org fade" style="padding-top:26px">
+        <span class="tag">SHORTS</span>
+        <h4>Otterly in Love</h4>
+        <p>ショート動画のシリーズ「Otterly in Love」を、InstagramとYouTubeショートで発信しています。</p>
+        <span class="card-link" style="display:flex;flex-wrap:wrap;gap:6px 18px"><a class="il" href="https://www.instagram.com/otterly.love.jp/" target="_blank" rel="noopener">Instagram →</a></span>
+      </div>
+    </div>
+    <div style="height:40px"></div>
+'''
 pf_video = '''    <h3 class="works-sub fade">ポートフォリオ動画(デモリール)</h3>
     <p class="act-lead fade" style="margin-bottom:18px">対応できる編集を82秒にまとめたデモ映像。モザイク処理・名前テロップ・グラフアニメーション・縦型ショート・カラーグレーディング・速度ランプを収録しています。</p>
     <div class="video fade"><video controls preload="metadata" playsinline poster="" style="position:absolute;inset:0;width:100%;height:100%;background:#000" src="assets/portfolio-demo.mp4">お使いのブラウザでは動画を再生できません。</video></div>
     <div style="height:48px"></div>
 '''
 page('creative', '医療の知識を活かして、伝わる動画と文章を。YouTubeチャンネルも運営中。',
-     sec(yt + '<div style="height:40px"></div>\n' + skills) +
+     sec(yt + accounts + skills) +
      sec(pf_video + works, 'WORKS', '制作実績', alt=True) +
      sec(services, 'SERVICES', '対応可能な業務') +
      sec('<div class="chart-grid">' + chart_wrap('pen-line', 'note の執筆本数', '年ごとの公開記事数(全11記事)', columns([('2025', 10, '2025年: 10記事'), ('2026', 1, '2026年: 1記事')], w=360, unit='本'),
