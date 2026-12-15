@@ -64,7 +64,21 @@ hobbies = take('    <div class="hobby-grid">', '  </div>\n</section>')
 gallery = take('    <div class="gallery fade">', '  </div>\n</section>')
 skills = take('    <div class="skill-grid">', '  </div>\n</section>')
 works = take('    <h3 class="works-sub fade">ショート動画</h3>', '  </div>\n</section>')
+# Kindle出版の2冊目(占いの本。Amazonのページは未確認のためリンクなし)
+KINDLE2 = '''    <div class="kindle-card fade" style="margin-top:16px">
+      <div class="kindle-cover" style="display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#22305a,#0b1020);color:#f3e7b3;font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:22px;line-height:1.5;text-align:center;letter-spacing:.08em">まるごと<br>占い大全</div>
+      <div class="kindle-body">
+        <span class="tag" style="align-self:flex-start">KINDLE</span>
+        <h4>まるごと占い大全</h4>
+        <p class="meta">占いの本 / Amazon Kindleで出版</p>
+      </div>
+    </div>
+'''
+_k = '    </a>\n\n    <h3 class="works-sub fade">note'
+assert works.count(_k) == 1
+works = works.replace(_k, '    </a>\n' + KINDLE2 + '\n    <h3 class="works-sub fade">note')
 services = take('    <div class="svc-grid">', '  </div>\n</section>')
+services = services.replace('<li>Kindle出版『ぼんやり、いいじゃない: なんでもない日の処方箋』</li>', '<li>Kindle出版『ぼんやり、いいじゃない: なんでもない日の処方箋』『まるごと占い大全』</li>')
 contact_box = take('    <div class="contact-box fade">', '    <div class="hub">')
 hub = take('    <div class="hub">', '  </div>\n</section>')
 
@@ -1271,7 +1285,7 @@ accounts = '''    <h3 class="works-sub fade" style="margin-top:48px">運営し�
       <div class="org fade" style="padding-top:26px">
         <span class="tag">FORTUNE</span>
         <h4>図星ラボ(占い)</h4>
-        <p>占いの読みものを発信するアカウント。noteで九星気学のシリーズ、12星座×血液型、タロット入門などを公開し、YouTubeでは夢占いのショート動画を発信しています。占いの電子書籍『まるごと占い大全』もKindleで出版しました。</p>
+        <p>占いの読みものを発信するアカウント。noteで九星気学のシリーズ、12星座×血液型、タロット入門などを公開し、YouTubeでは夢占いのショート動画を発信しています。</p>
         <span class="card-link" style="display:flex;flex-wrap:wrap;gap:6px 18px"><a class="il" href="https://note.com/zuboshi_lab" target="_blank" rel="noopener">note →</a><a class="il" href="https://www.youtube.com/@zuboshilab" target="_blank" rel="noopener">YouTube →</a></span>
       </div>
       <div class="org fade" style="padding-top:26px">
