@@ -1305,6 +1305,7 @@ page('publications', '心臓血管外科・感染症・肝臓・公衆衛生・�
      sec(fields, 'RESEARCH NOW', 'いま取り組んでいる研究') + sec(pub, 'PAPER', '論文', alt=True) + sec(confs, 'CONFERENCE', '学会・研究会発表'))
 
 media = """    <div class="mini-grid">
+      <a class="mini-card fade" href="hobbies.html" style="color:inherit"><span class="ki"><i data-lucide="newspaper"></i></span><div><h4>新聞「佐賀中部 エリアリポート」に掲載</h4><p>通っている詩吟の教室(吟道摂楠流 佐賀吟詠会)が紹介され、教室の仲間と一緒にコメントが載りました。「声を出す楽しさに加え、嚥下や呼吸の訓練にもなります。心身も人間力も磨かれる一生の趣味です。」</p></div></a>
       <a class="mini-card fade" href="https://www.saga-u.ac.jp/koho/%e4%bc%9a%e8%a6%8b/2026033040388" target="_blank" rel="noopener" style="color:inherit"><span class="ki"><i data-lucide="newspaper"></i></span><div><h4>佐賀大学 公式プレスリリース</h4><p>2026年3月 ／ 押しボタンプロジェクトを大学として発表</p></div></a>
       <a class="mini-card fade" href="https://www.saga-s.co.jp/articles/-/1659890" target="_blank" rel="noopener" style="color:inherit"><span class="ki"><i data-lucide="newspaper"></i></span><div><h4>佐賀新聞 掲載</h4><p>SCSの国際ソロプチミスト佐賀有明からの表彰(2026年2月)が紹介されました</p></div></a>
       <a class="mini-card fade" href="https://www.sagatv.co.jp/news/archives/2026052223359" target="_blank" rel="noopener" style="color:inherit"><span class="ki"><i data-lucide="tv"></i></span><div><h4>サガテレビ 取材</h4><p>2026年2月 ／ 住民向け説明会の様子が取材されました</p></div></a>
