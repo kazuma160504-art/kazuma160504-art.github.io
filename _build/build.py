@@ -1070,6 +1070,7 @@ podcast = """    <p class="fade" style="color:var(--muted);font-size:14px;margin
     <div class="podcast fade"><iframe src="https://open.spotify.com/embed/show/033UwsWpxAEcai2mrsEVtm" title="バルーナーズDAO おとなりさんラジオ(Spotify)" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
     <p style="margin-top:16px"><a class="btn btn-ghost" href="https://open.spotify.com/show/033UwsWpxAEcai2mrsEVtm" target="_blank" rel="noopener">Spotify で開く</a></p>
     <p class="radio-new fade"><b>NEW</b>新番組「がばいっこ、よかよか、ラジオ」が2026年11月にスタート。毎月第1・第3水曜の18:00〜19:00に放送します。</p>
+    <figure class="conf-photo fade" style="margin-top:22px"><img src="assets/photos/gabaikko-radio-2026.webp" alt="えびすFMのスタジオで「がばいっこ、よかよか、ラジオ」の出演者4人" loading="lazy"><figcaption>えびすFM「がばいっこ、よかよか、ラジオ」のスタジオで</figcaption></figure>
 """
 page('community', 'スポーツの力で地域課題に挑む。ファンコミュニティとラジオで、人と人をつなぐ。',
      sec(community, 'BALLOONERS DAO', '佐賀バルーナーズDAO') + sec(podcast, 'PODCAST', 'おとなりさんラジオを聴く', alt=True))
@@ -1373,7 +1374,7 @@ page('media', 'テレビ・大学の公式発表・新聞・ラジオで紹介�
 all_figs = list(dict.fromkeys(gal_figs + [f'      <figure><img src="assets/photos/{n}.webp" alt="{c}" loading="lazy"><figcaption>{c}</figcaption></figure>' for n, c in
     [('kirie-kenuki', '切り絵「歌舞伎十八番 毛抜」'), ('drv-matsuri-cpr', '夏祭りでCPR体験ブース'), ('drv-matsuri-bp', '夏祭りで血圧測定'), ('drv-matsuri-booth', 'SCSの健康ブース'), ('drv-matsuri-team', '地域の方と'), ('drv-nishiyoka-team', '西与賀小学校にて'),
      ('drv-nishiyoka-class', '西与賀小学校での授業'), ('ig-johoku-heatstroke', '城北サロンで熱中症の話'), ('ig-johoku-hobby-talk', '城北サロンで趣味紹介'), ('ig-zaimoku-lecture', '公民館で健康講演'),
-     ('ig-johoku-cognicise', 'コグニサイズ'), ('ig-kids-place-1', '子どもの居場所'), ('ig-kids-place-2', '子どもの居場所(神社で)'), ('oshibotan-walk', '住民の方と一緒に'), ('oshibotan-salon-talk', '押しボタンPJの説明')]]))
+     ('ig-johoku-cognicise', 'コグニサイズ'), ('ig-kids-place-1', '子どもの居場所'), ('ig-kids-place-2', '子どもの居場所(神社で)'), ('oshibotan-walk', '住民の方と一緒に'), ('oshibotan-salon-talk', '押しボタンPJの説明'), ('gabaikko-radio-2026', 'えびすFM「がばいっこ、よかよか、ラジオ」')]]))
 page('gallery', '団地のサロン、夏祭り、小学校、地域イベント。写真で振り返る活動。', sec('    <div class="gallery fade">\n' + '\n'.join(all_figs) + '\n    </div>\n', 'GALLERY', f'活動の写真 {len(all_figs)}枚'))
 
 import segno
