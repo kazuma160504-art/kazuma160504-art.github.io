@@ -918,9 +918,9 @@ AYUMI = [
               ('11', '吟剣詩舞道大会に、合吟で出場', 'hobbies'),
               ('12', 'SAGAアリーナの「若者の日」バスケ教室で、準備体操の指揮', None),
               ('12', '佐賀県のプレコンセプションケア意見交換会に、SCSとして参加', 'education'),
-              ('12', '佐賀大学の教養の授業で、2・3年生に「地域に、学生がいるということ」を話す', 'education')]),
-    ('これから', [('2026.12', '感染症の学会(高知)で口演発表', 'publications'),
-                  ('2027.03', '日本プライマリ・ケア連合学会 九州支部の学術大会(佐賀)で、学生企画を担当', None)]),
+              ('12', '佐賀大学の教養の授業で、2・3年生に「地域に、学生がいるということ」を話す', 'education'),
+              ('12', '感染症の学会(高知)で口演発表', 'publications')]),
+    ('これから', [('2027.03', '日本プライマリ・ケア連合学会 九州支部の学術大会(佐賀)で、学生企画を担当', None)]),
 ]
 def ayumi_li(m, t, k):
     t = f'<a class="il" href="{k}.html">{t}</a>' if k else t
@@ -1325,7 +1325,7 @@ pub = """    <div class="pub fade">
     </div>
 """
 confs = """    <div class="mini-grid">
-      <div class="mini-card fade"><span class="ki"><i data-lucide="mic"></i></span><div><h4>日本感染症学会 西日本地方会・日本化学療法学会 西日本支部 合同学会(高知)</h4><p>2026年12月(予定) ／ 口演 ／ ESBL産生大腸菌の複雑性尿路感染症に対するホスホマイシンカルシウムの検討</p></div></div>
+      <div class="mini-card fade"><span class="ki"><i data-lucide="mic"></i></span><div><h4>第96回 日本感染症学会西日本地方会学術集会・第74回 日本化学療法学会西日本支部総会 合同学会(高知)</h4><p>2026年12月19日 ／ 口演(NS-2-6・筆頭演者・日本化学療法学会西日本支部活性化委員会推薦演題) ／ 「ESBL産生大腸菌の複雑性尿路感染症に対するホスホマイシンカルシウムの検討：セフメタゾールからのスイッチ療法との非劣性試験」</p></div></div>
       <a class="mini-card fade" href="research.html" style="color:inherit"><span class="ki"><i data-lucide="mic"></i></span><div><h4>第85回 日本公衆衛生学会総会(東京)</h4><p>2026年10月30日 ／ 口演(O7-4・筆頭演者) ／ 「高齢者向け押しボタンシステムを活用した災害時安否確認訓練の評価と地域防災への示唆」</p></div></a>
       <a class="mini-card fade" href="research.html" style="color:inherit"><span class="ki"><i data-lucide="presentation"></i></span><div><h4>第84回 日本公衆衛生学会総会(静岡)</h4><p>2025年10月 ／ ポスター発表 ／ 押しボタンプロジェクト</p></div></a>
       <a class="mini-card fade" href="https://plaza.umin.ac.jp/jsph83/" target="_blank" rel="noopener" style="color:inherit"><span class="ki"><i data-lucide="presentation"></i></span><div><h4>第83回 日本公衆衛生学会総会(北海道)</h4><p>2024年10月 ／ 口演(O13-2-4・筆頭演者)「災害時の避難意向に関する世帯の特徴：佐賀市における横断的研究」 ／ 押しボタンPJのポスター(P08-67)「無線式呼び出し機を活用した住民主体の独居高齢者の見守りシステムの効果と今後の展望」</p></div></a>
@@ -1334,13 +1334,14 @@ confs = """    <div class="mini-grid">
       <a class="mini-card fade" href="https://joint-jea-ieawpr2026.jp/home_jp/" target="_blank" rel="noopener" style="color:inherit"><span class="ki"><i data-lucide="users"></i></span><div><h4>第36回 日本疫学会学術総会(長崎)</h4><p>2026年1月 ／ ポスター発表(P2-146・筆頭演者) ／ 喫煙の状況・量・期間とエピゲノム年齢の加速の関連(英語) ／ 国際疫学会 西太平洋地域との合同学術集会</p></div></a>
     </div>
     <div class="conf-photos">
+      <figure class="conf-photo fade"><img src="assets/photos/kochi-infection-2026-oral.webp" alt="日本感染症学会西日本地方会・日本化学療法学会西日本支部の合同学会で、演台に立って口演する森一真" loading="lazy"><figcaption>日本感染症学会 西日本地方会・日本化学療法学会 西日本支部 合同学会での口演(2026年12月・高知)</figcaption></figure>
       <figure class="conf-photo fade"><img src="assets/photos/jsph85-oral.webp" alt="第85回日本公衆衛生学会総会で、演台に立って口演する森一真" loading="lazy"><figcaption>第85回 日本公衆衛生学会総会での口演(2026年10月・東京)</figcaption></figure>
       <figure class="conf-photo fade"><img src="assets/photos/jea2026-poster.webp" alt="日本疫学会学術総会で、自分のポスターの横に立つ森一真" loading="lazy"><figcaption>第36回 日本疫学会学術総会でのポスター発表(2026年1月・長崎)</figcaption></figure>
     </div>
 """
 # いま取り組んでいる研究(5分野)
 RESEARCH = [('heart-pulse', '心臓血管外科', '冠動脈バイパスの長期開存', '#e05264', ['冠動脈バイパス術後の長期開存率']),
-            ('pill', '感染症', '尿路感染症とホスホマイシン', '#2f7fc1', ['尿路感染症とホスホマイシン(2026年12月の学会で口演予定)']),
+            ('pill', '感染症', '尿路感染症とホスホマイシン', '#2f7fc1', ['尿路感染症とホスホマイシン(2026年12月、日本感染症学会西日本地方会・日本化学療法学会西日本支部の合同学会で口演)']),
             ('microscope', '肝臓', 'ICI後の非代償化', '#c9862b', ['免疫チェックポイント阻害薬(ICI)投与後の、肝臓の非代償化(国際共同研究チームでメタ解析を担当)']),
             ('users', '公衆衛生', 'エピゲノム年齢・災害時避難', '#3c9a3f', ['<a class="il" href="https://www.med.saga-u.ac.jp/litlit/retreat2025/abstract.html" target="_blank" rel="noopener">エピゲノム年齢と喫煙量の関係</a>(Student Researcher 研究発表会で発表、日本疫学会学術総会でポスター発表)', '災害時の避難意向調査(自主防災組織)']),
             ('siren', '救急', '見守りボタン・安否確認', '#8e44ad', ['<a class="il" href="research.html">「いろどり+ボタン」を使った見守りシステムと、災害時の安否確認</a>'])]
@@ -1412,6 +1413,7 @@ tiles = '    <div class="theme-grid">\n' + '\n'.join(
     for n, (k, ic, en, t, d) in enumerate(THEMES, 1)) + '\n    </div>\n'
 
 news = '''    <div class="news fade">
+      <a href="publications.html"><time>2026.12</time><span>日本感染症学会西日本地方会・日本化学療法学会西日本支部の合同学会(高知)で、ESBL産生大腸菌の尿路感染症に対するホスホマイシンの研究を口演発表(12月19日)</span><i data-lucide="chevron-right"></i></a>
       <a href="community.html"><time>2026.12</time><span>えびすFMで、12月15日に「バルーナーズDAOおとなりさんラジオ」、12月16日に「がばいっこ、よかよか、ラジオ」を放送しました</span><i data-lucide="chevron-right"></i></a>
       <a href="education.html"><time>2026.12</time><span>佐賀大学の教養の授業で、2・3年生に「地域に、学生がいるということ」をお話ししました</span><i data-lucide="chevron-right"></i></a>
       <a href="publications.html"><time>2026.10</time><span>第85回日本公衆衛生学会総会で、押しボタンを使った災害時の安否確認訓練について口演発表(10月30日)</span><i data-lucide="chevron-right"></i></a>
